@@ -34,7 +34,7 @@ export async function listEntries(opts: { q?: string; date?: string } = {}): Pro
     where.push(`entry_date = $${params.length}`);
   }
   const sql = `
-    SELECT id, title, content, entry_date::text AS entry_date, created_at, updated_at
+    SELECT id, title, LEFT(content, 400) AS content, entry_date::text AS entry_date, created_at, updated_at
     FROM entries
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
     ORDER BY entry_date DESC, created_at DESC

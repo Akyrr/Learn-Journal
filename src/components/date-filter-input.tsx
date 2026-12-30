@@ -5,9 +5,30 @@ import { toDisplayDate, toIsoDate } from "@/lib/format";
 
 export function DateFilterInput({ defaultValue }: { defaultValue: string }) {
   const [value, setValue] = useState(() => (defaultValue ? toDisplayDate(defaultValue) : ""));
+  const inputRef = useRef<HTMLInputElement>(null);
   const pickerRef = useRef<HTMLInputElement>(null);
 
   const isoValue = toIsoDate(value) ?? "";
+
+  function submitWith(nextValue: string) {
+    const input = inputRef.current;
+    if (!input?.form) return;
+    input.value = nextValue;
+    input.form.requestSubmit();
+  }
+
+  function handleTextChange(next: string) {
+    setValue(next);
+    if (toIsoDate(next) || (next === "" && defaultValue)) {
+      submitWith(next);
+    }
+  }
+
+  function handlePickerChange(iso: string) {
+    const display = iso ? toDisplayDate(iso) : "";
+    setValue(display);
+    submitWith(display);
+  }
 
   function openPicker() {
     const picker = pickerRef.current;
@@ -23,10 +44,11 @@ export function DateFilterInput({ defaultValue }: { defaultValue: string }) {
   return (
     <div className="relative flex items-center">
       <input
+        ref={inputRef}
         type="text"
         name="date"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => handleTextChange(e.target.value)}
         placeholder="dd/mm/yyyy"
         inputMode="numeric"
         pattern="\d{1,2}/\d{1,2}/\d{4}"
@@ -49,7 +71,7 @@ export function DateFilterInput({ defaultValue }: { defaultValue: string }) {
         tabIndex={-1}
         aria-hidden
         value={isoValue}
-        onChange={(e) => setValue(e.target.value ? toDisplayDate(e.target.value) : "")}
+        onChange={(e) => handlePickerChange(e.target.value)}
         className="pointer-events-none absolute right-2 h-0 w-0 opacity-0"
       />
     </div>

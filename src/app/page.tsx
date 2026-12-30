@@ -62,24 +62,16 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </label>
         <label>
           <span className="m3-label-medium mb-1.5 block text-on-surface-variant">Date</span>
-          <DateFilterInput defaultValue={rawDate} />
+          <DateFilterInput key={rawDate} defaultValue={rawDate} />
         </label>
-        <div className="flex gap-2">
-          <button
-            type="submit"
-            className="m3-label-large h-10 rounded-full bg-secondary-container px-5 text-on-secondary-container transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+        {(q || date) && (
+          <Link
+            href="/"
+            className="m3-label-large inline-flex h-10 items-center rounded-full px-4 text-primary transition-colors hover:bg-primary/8"
           >
-            Filter
-          </button>
-          {(q || date) && (
-            <Link
-              href="/"
-              className="m3-label-large inline-flex h-10 items-center rounded-full px-4 text-primary transition-colors hover:bg-primary/8"
-            >
-              Clear
-            </Link>
-          )}
-        </div>
+            Clear
+          </Link>
+        )}
       </form>
 
       {dbError ? (
