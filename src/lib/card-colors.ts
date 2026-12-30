@@ -1,78 +1,65 @@
-export const CARD_COLORS = [
-  {
-    key: "default",
-    label: "Default",
-    className: "bg-surface-container",
-    swatchClassName: "bg-surface-container",
-  },
-  {
-    key: "slate",
-    label: "Slate",
-    className: "bg-card-slate",
-    swatchClassName: "bg-card-slate",
-  },
-  {
-    key: "sky",
-    label: "Sky",
-    className: "bg-card-sky",
-    swatchClassName: "bg-card-sky",
-  },
-  {
-    key: "teal",
-    label: "Teal",
-    className: "bg-card-teal",
-    swatchClassName: "bg-card-teal",
-  },
-  {
-    key: "sage",
-    label: "Sage",
-    className: "bg-card-sage",
-    swatchClassName: "bg-card-sage",
-  },
-  {
-    key: "sand",
-    label: "Sand",
-    className: "bg-card-sand",
-    swatchClassName: "bg-card-sand",
-  },
-  {
-    key: "peach",
-    label: "Peach",
-    className: "bg-card-peach",
-    swatchClassName: "bg-card-peach",
-  },
-  {
-    key: "rose",
-    label: "Rose",
-    className: "bg-card-rose",
-    swatchClassName: "bg-card-rose",
-  },
-  {
-    key: "lavender",
-    label: "Lavender",
-    className: "bg-card-lavender",
-    swatchClassName: "bg-card-lavender",
-  },
+export const CARD_SOLID_COLORS = [
+  { key: "default", label: "Default" },
+  { key: "red", label: "Red" },
+  { key: "orange", label: "Orange" },
+  { key: "yellow", label: "Yellow" },
+  { key: "green", label: "Green" },
+  { key: "teal", label: "Teal" },
+  { key: "cyan", label: "Cyan" },
+  { key: "blue", label: "Blue" },
+  { key: "purple", label: "Purple" },
+  { key: "pink", label: "Pink" },
+  { key: "brown", label: "Brown" },
 ] as const;
+
+export const CARD_BACKGROUNDS = [
+  { key: "bg:abstract", label: "Abstract", image: "/theme_background/abstract.jpg" },
+  { key: "bg:camp", label: "Camp", image: "/theme_background/camp.jpg" },
+  { key: "bg:city", label: "City", image: "/theme_background/city.jpg" },
+  { key: "bg:day", label: "Day", image: "/theme_background/day.jpg" },
+  { key: "bg:japan", label: "Japan", image: "/theme_background/japan.jpg" },
+  { key: "bg:mountain", label: "Mountain", image: "/theme_background/mountain.jpg" },
+  { key: "bg:mountain_2", label: "Mountain 2", image: "/theme_background/mountain_2.jpg" },
+  { key: "bg:night_lamp", label: "Night Lamp", image: "/theme_background/night_lamp.jpg" },
+] as const;
+
+export const CARD_COLORS = [...CARD_SOLID_COLORS, ...CARD_BACKGROUNDS] as const;
 
 export type CardColor = (typeof CARD_COLORS)[number]["key"];
 
 export const DEFAULT_CARD_COLOR: CardColor = "default";
 
-const CARD_COLOR_MAP = new Map<string, string>([
-  ...CARD_COLORS.map((color) => [color.key, color.className] as const),
-  // Backwards compatibility for earlier neutral-only keys
+const LEGACY_COLOR_CLASSES = new Map<string, string>([
   ["low", "bg-surface-container-low border border-outline-variant/60"],
   ["high", "bg-surface-container-high"],
   ["primary", "bg-primary-container/55"],
   ["secondary", "bg-secondary-container/65"],
   ["tertiary", "bg-tertiary-container/55"],
+  ["slate", "bg-card-slate"],
+  ["sky", "bg-card-sky"],
+  ["sage", "bg-card-sage"],
+  ["sand", "bg-card-sand"],
+  ["peach", "bg-card-peach"],
+  ["rose", "bg-card-rose"],
+  ["lavender", "bg-card-lavender"],
 ]);
 
+const ACTIVE_KEYS = new Set<string>(CARD_COLORS.map((color) => color.key));
+
 export function isCardColor(value: unknown): value is CardColor {
-  return typeof value === "string" && CARD_COLORS.some((color) => color.key === value);
+  return typeof value === "string" && ACTIVE_KEYS.has(value);
 }
 
-export function getCardColorClass(color: string | null | undefined): string {
-  return (color ? CARD_COLOR_MAP.get(color) : undefined) ?? CARD_COLORS[0].className;
+export function getCardColorProps(color: string | null | undefined): {
+  className: string;
+  "data-color"?: string;
+} {
+  if (color && ACTIVE_KEYS.has(color) && color !== DEFAULT_CARD_COLOR) {
+    return { className: "note-card", "data-color": color };
+  }
+  const legacy = color ? LEGACY_COLOR_CLASSES.get(color) : undefined;
+  if (legacy) {
+    return { className: legacy };
+  }
+  return { className: "note-card" };
 }

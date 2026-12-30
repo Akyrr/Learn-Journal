@@ -12,10 +12,5 @@ export default async function EditEntryPage({ params }: PageProps<"/entry/[id]/e
   }
   if (!entry) notFound();
 
-  return (
-    <div className="flex flex-col gap-6">
-      <h1 className="m3-headline-small text-on-surface">Edit entry</h1>
-      <EntryForm entry={entry} />
-    </div>
-  );
+  return <EntryForm entry={entry} heading="Edit entry" />;
 }

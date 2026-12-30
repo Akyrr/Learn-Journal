@@ -63,13 +63,17 @@ export function Card({
   children,
   className = "",
   surfaceClassName = "bg-surface-container",
+  dataColor,
 }: {
   children: ReactNode;
   className?: string;
   surfaceClassName?: string;
+  dataColor?: string;
 }) {
   return (
-    <div className={`rounded-m ${surfaceClassName} p-5 ${className}`}>{children}</div>
+    <div data-color={dataColor} className={`rounded-m ${surfaceClassName} p-5 ${className}`}>
+      {children}
+    </div>
   );
 }
 

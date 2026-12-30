@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, TextArea, TextField } from "@/components/ui";
 import {
-  CARD_COLORS,
+  CARD_BACKGROUNDS,
+  CARD_SOLID_COLORS,
   DEFAULT_CARD_COLOR,
   type CardColor,
 } from "@/lib/card-colors";
@@ -16,7 +17,7 @@ function today(): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-export function EntryForm({ entry }: { entry?: Entry }) {
+export function EntryForm({ entry, heading }: { entry?: Entry; heading?: string }) {
   const router = useRouter();
   const [title, setTitle] = useState(entry?.title ?? "");
   const [date, setDate] = useState(entry?.entry_date ?? today());
@@ -54,8 +55,30 @@ export function EntryForm({ entry }: { entry?: Entry }) {
     }
   }
 
+  const actions = (
+    <div className="flex gap-2">
+      <Button type="submit" disabled={saving}>
+        {saving ? "Saving…" : entry ? "Save changes" : "Create entry"}
+      </Button>
+      <Button
+        type="button"
+        variant="text"
+        onClick={() => router.back()}
+        disabled={saving}
+      >
+        Cancel
+      </Button>
+    </div>
+  );
+
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
+      {heading ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="m3-headline-small text-on-surface">{heading}</h1>
+          {actions}
+        </div>
+      ) : null}
       <TextField
         label="Title"
         name="title"
@@ -74,10 +97,10 @@ export function EntryForm({ entry }: { entry?: Entry }) {
         required
         className="max-w-52"
       />
-      <fieldset className="flex flex-col gap-2">
-        <legend className="m3-label-medium mb-1.5 text-on-surface-variant">Card color</legend>
-        <div className="flex flex-wrap items-center gap-3">
-          {CARD_COLORS.map((option) => {
+      <fieldset className="flex flex-col gap-3">
+        <legend className="sr-only">Card appearance</legend>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {CARD_SOLID_COLORS.map((option) => {
             const selected = cardColor === option.key;
             return (
               <button
@@ -87,10 +110,11 @@ export function EntryForm({ entry }: { entry?: Entry }) {
                 aria-pressed={selected}
                 title={option.label}
                 onClick={() => setCardColor(option.key)}
-                className={`group flex flex-col items-center gap-1.5 rounded-s p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50`}
+                className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 <span
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform ${option.swatchClassName} ${
+                  data-color={option.key === "default" ? undefined : option.key}
+                  className={`note-card inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform ${
                     selected
                       ? "scale-105 ring-2 ring-primary ring-offset-2 ring-offset-surface"
                       : "ring-1 ring-outline-variant/80 hover:scale-105"
@@ -107,10 +131,39 @@ export function EntryForm({ entry }: { entry?: Entry }) {
                     </svg>
                   ) : null}
                 </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {CARD_BACKGROUNDS.map((option) => {
+            const selected = cardColor === option.key;
+            return (
+              <button
+                key={option.key}
+                type="button"
+                aria-label={option.label}
+                aria-pressed={selected}
+                title={option.label}
+                onClick={() => setCardColor(option.key)}
+                className="rounded-s focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              >
                 <span
-                  className={`m3-label-medium ${selected ? "text-on-surface" : "text-on-surface-variant"}`}
+                  style={{ backgroundImage: `url("${option.image}")` }}
+                  className={`inline-flex h-9 w-12 items-center justify-center rounded-s bg-cover bg-center transition-transform ${
+                    selected
+                      ? "scale-105 ring-2 ring-primary ring-offset-2 ring-offset-surface"
+                      : "ring-1 ring-outline-variant/80 hover:scale-105"
+                  }`}
                 >
-                  {option.label}
+                  {selected ? (
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-surface/85 text-on-surface">
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
+                        <path d="m9.55 17.3-4.6-4.6 1.4-1.4 3.2 3.2 7.1-7.1 1.4 1.4-8.5 8.5Z" />
+                      </svg>
+                    </span>
+                  ) : null}
                 </span>
               </button>
             );
@@ -131,19 +184,7 @@ export function EntryForm({ entry }: { entry?: Entry }) {
           {error}
         </p>
       ) : null}
-      <div className="flex gap-2">
-        <Button type="submit" disabled={saving}>
-          {saving ? "Saving…" : entry ? "Save changes" : "Create entry"}
-        </Button>
-        <Button
-          type="button"
-          variant="text"
-          onClick={() => router.back()}
-          disabled={saving}
-        >
-          Cancel
-        </Button>
-      </div>
+      {!heading ? actions : null}
     </form>
   );
 }

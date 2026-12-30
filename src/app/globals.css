@@ -263,7 +263,71 @@ body {
   background: var(--md-sys-color-surface-container);
 }
 
-/* Muted card palette (harmonized with M3 neutral surface in light & dark mode) */
+/* Note card palette */
+.note-card {
+  background: var(--md-sys-color-surface-container);
+}
+
+.note-card[data-color="red"]    { background: #ffdad8; }
+.note-card[data-color="orange"] { background: #ffdbcb; }
+.note-card[data-color="yellow"] { background: #fcdeb1; }
+.note-card[data-color="green"]  { background: #d1e9c9; }
+.note-card[data-color="teal"]   { background: #c5eae2; }
+.note-card[data-color="cyan"]   { background: #c6e8f2; }
+.note-card[data-color="blue"]   { background: #d2e4fe; }
+.note-card[data-color="purple"] { background: #efdcfc; }
+.note-card[data-color="pink"]   { background: #ffd9e5; }
+.note-card[data-color="brown"]  { background: #f3dfd1; }
+
+.dark .note-card[data-color="red"]    { background: #653433; }
+.dark .note-card[data-color="orange"] { background: #64361f; }
+.dark .note-card[data-color="yellow"] { background: #573e0a; }
+.dark .note-card[data-color="green"]  { background: #2b4928; }
+.dark .note-card[data-color="teal"]   { background: #084b43; }
+.dark .note-card[data-color="cyan"]   { background: #064955; }
+.dark .note-card[data-color="blue"]   { background: #284464; }
+.dark .note-card[data-color="purple"] { background: #4d3a61; }
+.dark .note-card[data-color="pink"]   { background: #613447; }
+.dark .note-card[data-color="brown"]  { background: #503f31; }
+
+/* Theme background images on note cards (with translucent scrim for readability) */
+.note-card[data-color^="bg:"] {
+  --note-bg-scrim: rgb(250 249 249 / 0.72);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.dark .note-card[data-color^="bg:"] {
+  --note-bg-scrim: rgb(24 25 25 / 0.74);
+}
+
+.note-card[data-color="bg:abstract"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/abstract.jpg");
+}
+.note-card[data-color="bg:camp"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/camp.jpg");
+}
+.note-card[data-color="bg:city"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/city.jpg");
+}
+.note-card[data-color="bg:day"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/day.jpg");
+}
+.note-card[data-color="bg:japan"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/japan.jpg");
+}
+.note-card[data-color="bg:mountain"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/mountain.jpg");
+}
+.note-card[data-color="bg:mountain_2"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/mountain_2.jpg");
+}
+.note-card[data-color="bg:night_lamp"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/night_lamp.jpg");
+}
+
+/* Previous muted card palette (kept for backwards compatibility) */
 :root {
   --card-color-sage: #e3ebe4;
   --card-color-sky: #e0eaf1;

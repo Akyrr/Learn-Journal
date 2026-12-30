@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { hasWriteSession } from "@/lib/auth";
-import { getCardColorClass } from "@/lib/card-colors";
+import { getCardColorProps } from "@/lib/card-colors";
 import { listEntries, type Entry } from "@/lib/db";
 import { excerpt, formatDate, toIsoDate } from "@/lib/format";
 import { DateFilterInput } from "@/components/date-filter-input";
@@ -81,29 +81,33 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         <EmptyState filtered={Boolean(q || date)} authed={authed} />
       ) : (
         <ul className="flex flex-col gap-3">
-          {entries.map((entry) => (
-            <li key={entry.id}>
-              <Link href={`/entry/${entry.id}`} className="block focus-visible:outline-none">
-                <Card
-                  surfaceClassName={getCardColorClass(entry.card_color)}
-                  className="transition-shadow hover:elevation-1 focus-visible:ring-2 focus-visible:ring-primary/50"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="m3-title-medium truncate text-on-surface">{entry.title}</h2>
-                    <time
-                      dateTime={entry.entry_date}
-                      className="m3-label-medium shrink-0 rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container"
-                    >
-                      {formatDate(entry.entry_date)}
-                    </time>
-                  </div>
-                  <p className="m3-body-medium mt-2 line-clamp-2 text-on-surface-variant">
-                    {excerpt(entry.content) || "No notes"}
-                  </p>
-                </Card>
-              </Link>
-            </li>
-          ))}
+          {entries.map((entry) => {
+            const colorProps = getCardColorProps(entry.card_color);
+            return (
+              <li key={entry.id}>
+                <Link href={`/entry/${entry.id}`} className="block focus-visible:outline-none">
+                  <Card
+                    surfaceClassName={colorProps.className}
+                    dataColor={colorProps["data-color"]}
+                    className="transition-shadow hover:elevation-1 focus-visible:ring-2 focus-visible:ring-primary/50"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <h2 className="m3-title-medium truncate text-on-surface">{entry.title}</h2>
+                      <time
+                        dateTime={entry.entry_date}
+                        className="m3-label-medium shrink-0 rounded-full bg-secondary-container px-3 py-1 text-on-secondary-container"
+                      >
+                        {formatDate(entry.entry_date)}
+                      </time>
+                    </div>
+                    <p className="m3-body-medium mt-2 line-clamp-2 text-on-surface-variant">
+                      {excerpt(entry.content) || "No notes"}
+                    </p>
+                  </Card>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
 
