@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { hasWriteSession } from "@/lib/auth";
 import { listEntries, type Entry } from "@/lib/db";
-import { excerpt, formatDate } from "@/lib/format";
+import { excerpt, formatDate, toIsoDate } from "@/lib/format";
+import { DateFilterInput } from "@/components/date-filter-input";
 import { Card } from "@/components/ui";
 
 function SetupNotice({ message }: { message: string }) {
@@ -33,7 +34,8 @@ function EmptyState({ filtered, authed }: { filtered: boolean; authed: boolean }
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q.trim() : "";
-  const date = typeof params.date === "string" ? params.date.trim() : "";
+  const rawDate = typeof params.date === "string" ? params.date.trim() : "";
+  const date = toIsoDate(rawDate) ?? "";
   const authed = await hasWriteSession();
 
   let entries: Entry[] = [];
@@ -60,12 +62,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </label>
         <label>
           <span className="m3-label-medium mb-1.5 block text-on-surface-variant">Date</span>
-          <input
-            type="date"
-            name="date"
-            defaultValue={date}
-            className="m3-body-large rounded-s border border-outline bg-surface px-4 py-2.5 text-on-surface outline-none transition-shadow focus:ring-2 focus:ring-primary/50"
-          />
+          <DateFilterInput defaultValue={rawDate} />
         </label>
         <div className="flex gap-2">
           <button
