@@ -5,24 +5,15 @@ export type AboutLink = {
 
 export const ABOUT = {
   title: "About",
-  subtitle: "A little context behind this journal.",
   links: [
-    { label: "GitHub", href: "https://github.com/username" },
-    { label: "Website", href: "https://example.com" },
+    { label: "GitHub", href: "https://github.com/Akyrr" },
+    { label: "Instagram", href: "https://www.instagram.com/akhyrb_a" },
+    { label: "Telegram", href: "https://t.me/Akyrror" },
+    { label: "Discord", href: "https://discord.com/users/1088941702997348433" },
   ] satisfies AboutLink[],
-  markdown: `Hi! Welcome to **Learn Journal** — a personal space where I write down things I learn each day.
-
-### Why this exists
-
-Writing things down helps me remember what I've studied, spot gaps in my understanding, and track progress over time. Keeping it public makes it easy to revisit from anywhere.
-
-### Currently exploring
-
-- Web development & backend fundamentals
-- Application security & authentication
-- Clean, minimal UI design
-
----
-
-*Edit this page anytime in \`src/lib/about.ts\`.*`,
+  markdown: `Hi! Welcome to **Learn Journal**, a personal space where I write down things I learn each day.
+  
+  This website exist because I always wanted a personal place where I could pour all things I learned each day rather than telling my friends  what I've discovered, or post it up on story or notes on Instagram or something.
+  
+  And also it helped me to explore more about web development, designing UI/UX, security, and more.`,
 };
