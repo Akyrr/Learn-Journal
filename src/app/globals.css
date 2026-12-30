@@ -37,6 +37,16 @@
   --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
   --color-inverse-primary: var(--md-sys-color-inverse-primary);
 
+  /* Muted card surface colors → bg-card-sage, bg-card-sky, ... */
+  --color-card-sage: var(--card-color-sage);
+  --color-card-sky: var(--card-color-sky);
+  --color-card-lavender: var(--card-color-lavender);
+  --color-card-rose: var(--card-color-rose);
+  --color-card-sand: var(--card-color-sand);
+  --color-card-peach: var(--card-color-peach);
+  --color-card-teal: var(--card-color-teal);
+  --color-card-slate: var(--card-color-slate);
+
   /* M3 shape scale → rounded-xs / rounded-s / rounded-m / rounded-l / rounded-xl */
   --radius-xs: 4px;
   --radius-s: 8px;
@@ -251,4 +261,27 @@ body {
 
 .markdown-body th {
   background: var(--md-sys-color-surface-container);
+}
+
+/* Muted card palette (harmonized with M3 neutral surface in light & dark mode) */
+:root {
+  --card-color-sage: #e3ebe4;
+  --card-color-sky: #e0eaf1;
+  --card-color-lavender: #ebe5f0;
+  --card-color-rose: #f2e3e6;
+  --card-color-sand: #f0eadb;
+  --card-color-peach: #f3e5dc;
+  --card-color-teal: #deecea;
+  --card-color-slate: #e5e8ec;
+}
+
+:root:where(.dark) {
+  --card-color-sage: #222c24;
+  --card-color-sky: #1f2930;
+  --card-color-lavender: #28232f;
+  --card-color-rose: #2f2225;
+  --card-color-sand: #2c2820;
+  --card-color-peach: #2f241e;
+  --card-color-teal: #1e2b2a;
+  --card-color-slate: #23272b;
 }

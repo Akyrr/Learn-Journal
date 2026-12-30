@@ -59,9 +59,17 @@ export function TextArea({
   );
 }
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Card({
+  children,
+  className = "",
+  surfaceClassName = "bg-surface-container",
+}: {
+  children: ReactNode;
+  className?: string;
+  surfaceClassName?: string;
+}) {
   return (
-    <div className={`rounded-m bg-surface-container p-5 ${className}`}>{children}</div>
+    <div className={`rounded-m ${surfaceClassName} p-5 ${className}`}>{children}</div>
   );
 }
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { hasWriteSession } from "@/lib/auth";
+import { getCardColorClass } from "@/lib/card-colors";
 import { listEntries, type Entry } from "@/lib/db";
 import { excerpt, formatDate, toIsoDate } from "@/lib/format";
 import { DateFilterInput } from "@/components/date-filter-input";
@@ -83,7 +84,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           {entries.map((entry) => (
             <li key={entry.id}>
               <Link href={`/entry/${entry.id}`} className="block focus-visible:outline-none">
-                <Card className="transition-shadow hover:elevation-1 focus-visible:ring-2 focus-visible:ring-primary/50">
+                <Card
+                  surfaceClassName={getCardColorClass(entry.card_color)}
+                  className="transition-shadow hover:elevation-1 focus-visible:ring-2 focus-visible:ring-primary/50"
+                >
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="m3-title-medium truncate text-on-surface">{entry.title}</h2>
                     <time

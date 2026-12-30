@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, TextArea, TextField } from "@/components/ui";
+import {
+  CARD_COLORS,
+  DEFAULT_CARD_COLOR,
+  type CardColor,
+} from "@/lib/card-colors";
 import type { Entry } from "@/lib/db";
 
 function today(): string {
@@ -15,6 +20,7 @@ export function EntryForm({ entry }: { entry?: Entry }) {
   const router = useRouter();
   const [title, setTitle] = useState(entry?.title ?? "");
   const [date, setDate] = useState(entry?.entry_date ?? today());
+  const [cardColor, setCardColor] = useState<CardColor>(entry?.card_color ?? DEFAULT_CARD_COLOR);
   const [content, setContent] = useState(entry?.content ?? "");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -31,7 +37,7 @@ export function EntryForm({ entry }: { entry?: Entry }) {
       const res = await fetch(entry ? `/api/entries/${entry.id}` : "/api/entries", {
         method: entry ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, content, entry_date: date }),
+        body: JSON.stringify({ title, content, entry_date: date, card_color: cardColor }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -68,6 +74,49 @@ export function EntryForm({ entry }: { entry?: Entry }) {
         required
         className="max-w-52"
       />
+      <fieldset className="flex flex-col gap-2">
+        <legend className="m3-label-medium mb-1.5 text-on-surface-variant">Card color</legend>
+        <div className="flex flex-wrap items-center gap-3">
+          {CARD_COLORS.map((option) => {
+            const selected = cardColor === option.key;
+            return (
+              <button
+                key={option.key}
+                type="button"
+                aria-label={option.label}
+                aria-pressed={selected}
+                title={option.label}
+                onClick={() => setCardColor(option.key)}
+                className={`group flex flex-col items-center gap-1.5 rounded-s p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50`}
+              >
+                <span
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform ${option.swatchClassName} ${
+                    selected
+                      ? "scale-105 ring-2 ring-primary ring-offset-2 ring-offset-surface"
+                      : "ring-1 ring-outline-variant/80 hover:scale-105"
+                  }`}
+                >
+                  {selected ? (
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4 text-on-surface"
+                      fill="currentColor"
+                      aria-hidden
+                    >
+                      <path d="m9.55 17.3-4.6-4.6 1.4-1.4 3.2 3.2 7.1-7.1 1.4 1.4-8.5 8.5Z" />
+                    </svg>
+                  ) : null}
+                </span>
+                <span
+                  className={`m3-label-medium ${selected ? "text-on-surface" : "text-on-surface-variant"}`}
+                >
+                  {option.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
       <TextArea
         label="Notes (Markdown is supported)"
         name="content"

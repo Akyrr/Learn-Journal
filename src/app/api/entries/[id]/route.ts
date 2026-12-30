@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { deleteEntry, getEntry, updateEntry } from "@/lib/db";
 import { hasWriteSession } from "@/lib/auth";
+import { isCardColor, type CardColor } from "@/lib/card-colors";
 
 export async function GET(_request: NextRequest, ctx: RouteContext<"/api/entries/[id]">) {
   const { id } = await ctx.params;
@@ -27,8 +28,8 @@ export async function PATCH(request: NextRequest, ctx: RouteContext<"/api/entrie
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { title, content, entry_date } = (body ?? {}) as Record<string, unknown>;
-  const patch: { title?: string; content?: string; entry_date?: string } = {};
+  const { title, content, entry_date, card_color } = (body ?? {}) as Record<string, unknown>;
+  const patch: { title?: string; content?: string; entry_date?: string; card_color?: CardColor } = {};
 
   if (title !== undefined) {
     if (typeof title !== "string" || !title.trim()) {
@@ -47,6 +48,12 @@ export async function PATCH(request: NextRequest, ctx: RouteContext<"/api/entrie
       return NextResponse.json({ error: "entry_date must be YYYY-MM-DD" }, { status: 400 });
     }
     patch.entry_date = entry_date;
+  }
+  if (card_color !== undefined) {
+    if (!isCardColor(card_color)) {
+      return NextResponse.json({ error: "Invalid card_color" }, { status: 400 });
+    }
+    patch.card_color = card_color;
   }
   if (Object.keys(patch).length === 0) {
     return NextResponse.json({ error: "Nothing to update" }, { status: 400 });

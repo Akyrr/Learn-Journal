@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { hasWriteSession } from "@/lib/auth";
+import { getCardColorClass } from "@/lib/card-colors";
 import { getEntry } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 import { DeleteButton } from "@/components/delete-button";
@@ -52,7 +53,7 @@ export default async function EntryPage({ params }: PageProps<"/entry/[id]">) {
         <h1 className="m3-headline-small text-on-surface">{entry.title}</h1>
       </header>
 
-      <div className="rounded-m bg-surface-container p-6">
+      <div className={`rounded-m p-6 ${getCardColorClass(entry.card_color)}`}>
         <div className="markdown-body">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{entry.content}</ReactMarkdown>
         </div>

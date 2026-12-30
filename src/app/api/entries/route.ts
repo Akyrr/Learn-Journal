@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createEntry, listEntries } from "@/lib/db";
 import { hasWriteSession } from "@/lib/auth";
+import { DEFAULT_CARD_COLOR, isCardColor, type CardColor } from "@/lib/card-colors";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -30,7 +31,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { title, content, entry_date } = (body ?? {}) as Record<string, unknown>;
+  const { title, content, entry_date, card_color } = (body ?? {}) as Record<string, unknown>;
   if (typeof title !== "string" || !title.trim()) {
     return NextResponse.json({ error: "Title is required" }, { status: 400 });
   }
@@ -41,11 +42,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "entry_date must be YYYY-MM-DD" }, { status: 400 });
   }
 
+  let resolvedColor: CardColor = DEFAULT_CARD_COLOR;
+  if (card_color !== undefined) {
+    if (!isCardColor(card_color)) {
+      return NextResponse.json({ error: "Invalid card_color" }, { status: 400 });
+    }
+    resolvedColor = card_color;
+  }
+
   try {
     const entry = await createEntry({
       title: title.trim().slice(0, 300),
       content,
       entry_date,
+      card_color: resolvedColor,
     });
     return NextResponse.json({ entry }, { status: 201 });
   } catch (err) {

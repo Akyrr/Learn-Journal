@@ -28,9 +28,11 @@ const statements = [
     title TEXT NOT NULL,
     content TEXT NOT NULL,
     entry_date DATE NOT NULL,
+    card_color TEXT NOT NULL DEFAULT 'default',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
   )`,
+  `ALTER TABLE entries ADD COLUMN IF NOT EXISTS card_color TEXT NOT NULL DEFAULT 'default'`,
   `CREATE INDEX IF NOT EXISTS idx_entries_date ON entries (entry_date DESC)`,
   `CREATE TABLE IF NOT EXISTS passkeys (
     id TEXT PRIMARY KEY,

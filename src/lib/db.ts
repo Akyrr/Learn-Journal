@@ -1,10 +1,12 @@
 import { neon } from "@neondatabase/serverless";
+import type { CardColor } from "@/lib/card-colors";
 
 export type Entry = {
   id: string;
   title: string;
   content: string;
   entry_date: string; // YYYY-MM-DD
+  card_color: CardColor;
   created_at: string;
   updated_at: string;
 };
@@ -34,7 +36,7 @@ export async function listEntries(opts: { q?: string; date?: string } = {}): Pro
     where.push(`entry_date = $${params.length}`);
   }
   const sql = `
-    SELECT id, title, LEFT(content, 400) AS content, entry_date::text AS entry_date, created_at, updated_at
+    SELECT id, title, LEFT(content, 400) AS content, entry_date::text AS entry_date, card_color, created_at, updated_at
     FROM entries
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
     ORDER BY entry_date DESC, created_at DESC
@@ -44,7 +46,7 @@ export async function listEntries(opts: { q?: string; date?: string } = {}): Pro
 
 export async function getEntry(id: string): Promise<Entry | null> {
   const rows = await query<Entry>(
-    "SELECT id, title, content, entry_date::text AS entry_date, created_at, updated_at FROM entries WHERE id = $1",
+    "SELECT id, title, content, entry_date::text AS entry_date, card_color, created_at, updated_at FROM entries WHERE id = $1",
     [id],
   );
   return rows[0] ?? null;
@@ -54,29 +56,31 @@ export async function createEntry(data: {
   title: string;
   content: string;
   entry_date: string;
+  card_color?: CardColor;
 }): Promise<Entry> {
   const rows = await query<Entry>(
-    `INSERT INTO entries (title, content, entry_date)
-     VALUES ($1, $2, $3)
-     RETURNING id, title, content, entry_date::text AS entry_date, created_at, updated_at`,
-    [data.title, data.content, data.entry_date],
+    `INSERT INTO entries (title, content, entry_date, card_color)
+     VALUES ($1, $2, $3, $4)
+     RETURNING id, title, content, entry_date::text AS entry_date, card_color, created_at, updated_at`,
+    [data.title, data.content, data.entry_date, data.card_color ?? "default"],
   );
   return rows[0];
 }
 
 export async function updateEntry(
   id: string,
-  data: { title?: string; content?: string; entry_date?: string },
+  data: { title?: string; content?: string; entry_date?: string; card_color?: CardColor },
 ): Promise<Entry | null> {
   const rows = await query<Entry>(
     `UPDATE entries
      SET title = COALESCE($2, title),
          content = COALESCE($3, content),
          entry_date = COALESCE($4, entry_date),
+         card_color = COALESCE($5, card_color),
          updated_at = now()
      WHERE id = $1
-     RETURNING id, title, content, entry_date::text AS entry_date, created_at, updated_at`,
-    [id, data.title ?? null, data.content ?? null, data.entry_date ?? null],
+     RETURNING id, title, content, entry_date::text AS entry_date, card_color, created_at, updated_at`,
+    [id, data.title ?? null, data.content ?? null, data.entry_date ?? null, data.card_color ?? null],
   );
   return rows[0] ?? null;
 }
