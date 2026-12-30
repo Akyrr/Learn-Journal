@@ -1,6 +1,6 @@
 # Learn Journal
 
-A personal daily learning journal — a public space where daily notes, discoveries, and study logs are documented and shared for anyone to read.
+A personal daily learning journal, a public space where daily notes, discoveries, and study logs are documented and shared for anyone to read.
 
 Live site: [learn-journal-henna.vercel.app](https://learn-journal-henna.vercel.app)
 
