@@ -171,7 +171,7 @@ export function EntryForm({ entry, heading }: { entry?: Entry; heading?: string 
         </div>
       </fieldset>
       <TextArea
-        label="Notes (Markdown is supported)"
+        label="Notes"
         name="content"
         value={content}
         onChange={(e) => setContent(e.target.value)}
