@@ -3,7 +3,6 @@
 A personal daily learning journal, a public space where daily notes, discoveries, and study logs are documented and shared for anyone to read.
 
 Live site: <a href="https://learn-journal-henna.vercel.app" target="_blank" rel="noopener noreferrer">learn-journal-henna.vercel.app</a>
-<a href="https://learn-journal-henna.vercel.app" target="_blank" rel="noopener noreferrer">learn-journal-henna.vercel.app</a>
 
 ## What You Can Do
 
