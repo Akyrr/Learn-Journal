@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { hasWriteSession } from "@/lib/auth";
 import { getEntry } from "@/lib/db";
 import { formatDate } from "@/lib/format";
 import { DeleteButton } from "@/components/delete-button";
 
 export default async function EntryPage({ params }: PageProps<"/entry/[id]">) {
   const { id } = await params;
+  const authed = await hasWriteSession();
   let entry;
   try {
     entry = await getEntry(id);
@@ -28,14 +30,16 @@ export default async function EntryPage({ params }: PageProps<"/entry/[id]">) {
           </svg>
           All entries
         </Link>
-        <div className="flex items-center gap-2">
-          <Link href={`/entry/${entry.id}/edit`}>
-            <span className="m3-label-large inline-flex h-10 items-center rounded-full border border-outline px-5 text-primary transition-colors hover:bg-primary/8">
-              Edit
-            </span>
-          </Link>
-          <DeleteButton id={entry.id} title={entry.title} />
-        </div>
+        {authed ? (
+          <div className="flex items-center gap-2">
+            <Link href={`/entry/${entry.id}/edit`}>
+              <span className="m3-label-large inline-flex h-10 items-center rounded-full border border-outline px-5 text-primary transition-colors hover:bg-primary/8">
+                Edit
+              </span>
+            </Link>
+            <DeleteButton id={entry.id} title={entry.title} />
+          </div>
+        ) : null}
       </div>
 
       <header className="flex flex-col gap-2">

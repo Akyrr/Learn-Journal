@@ -85,3 +85,58 @@ export async function deleteEntry(id: string): Promise<boolean> {
   const rows = await query<{ id: string }>("DELETE FROM entries WHERE id = $1 RETURNING id", [id]);
   return rows.length > 0;
 }
+
+export type PasskeyRecord = {
+  id: string;
+  public_key: string;
+  counter: number;
+  transports: string[];
+  device_name: string;
+  created_at: string;
+};
+
+type RawPasskeyRow = Omit<PasskeyRecord, "counter"> & { counter: string | number };
+
+function normalizePasskey(row: RawPasskeyRow): PasskeyRecord {
+  return { ...row, counter: Number(row.counter) };
+}
+
+export async function listPasskeys(): Promise<PasskeyRecord[]> {
+  const rows = await query<RawPasskeyRow>(
+    "SELECT id, public_key, counter, transports, device_name, created_at FROM passkeys ORDER BY created_at ASC",
+  );
+  return rows.map(normalizePasskey);
+}
+
+export async function getPasskey(id: string): Promise<PasskeyRecord | null> {
+  const rows = await query<RawPasskeyRow>(
+    "SELECT id, public_key, counter, transports, device_name, created_at FROM passkeys WHERE id = $1",
+    [id],
+  );
+  return rows[0] ? normalizePasskey(rows[0]) : null;
+}
+
+export async function countPasskeys(): Promise<number> {
+  const rows = await query<{ count: string | number }>("SELECT COUNT(*) AS count FROM passkeys");
+  return Number(rows[0]?.count ?? 0);
+}
+
+export async function createPasskey(data: {
+  id: string;
+  public_key: string;
+  counter: number;
+  transports: string[];
+  device_name: string;
+}): Promise<PasskeyRecord> {
+  const rows = await query<RawPasskeyRow>(
+    `INSERT INTO passkeys (id, public_key, counter, transports, device_name)
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING id, public_key, counter, transports, device_name, created_at`,
+    [data.id, data.public_key, data.counter, data.transports, data.device_name],
+  );
+  return normalizePasskey(rows[0]);
+}
+
+export async function updatePasskeyCounter(id: string, counter: number): Promise<void> {
+  await query("UPDATE passkeys SET counter = $2 WHERE id = $1", [id, counter]);
+}

@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { SESSION_COOKIE } from "@/lib/auth";
+import { hasWriteSession } from "@/lib/auth";
 import { HeaderActions } from "@/components/header-actions";
 
 export async function SiteHeader() {
-  const store = await cookies();
-  const authed = Boolean(store.get(SESSION_COOKIE)?.value);
+  const authed = await hasWriteSession();
 
   return (
     <header className="sticky top-0 z-10 border-b border-outline-variant bg-surface-container/95 backdrop-blur">

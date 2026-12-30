@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { hasWriteSession } from "@/lib/auth";
 import { listEntries, type Entry } from "@/lib/db";
 import { excerpt, formatDate } from "@/lib/format";
 import { Card } from "@/components/ui";
@@ -12,7 +13,7 @@ function SetupNotice({ message }: { message: string }) {
   );
 }
 
-function EmptyState({ filtered }: { filtered: boolean }) {
+function EmptyState({ filtered, authed }: { filtered: boolean; authed: boolean }) {
   return (
     <div className="rounded-m border border-dashed border-outline-variant p-10 text-center">
       <p className="m3-title-medium text-on-surface">
@@ -21,7 +22,9 @@ function EmptyState({ filtered }: { filtered: boolean }) {
       <p className="m3-body-medium mt-1 text-on-surface-variant">
         {filtered
           ? "Try a different search or clear the filters."
-          : "Press the + button to write what you learned today."}
+          : authed
+            ? "Press the + button to write what you learned today."
+            : "Check back later for new learning notes."}
       </p>
     </div>
   );
@@ -31,6 +34,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q.trim() : "";
   const date = typeof params.date === "string" ? params.date.trim() : "";
+  const authed = await hasWriteSession();
 
   let entries: Entry[] = [];
   let dbError: string | null = null;
@@ -84,7 +88,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       {dbError ? (
         <SetupNotice message={dbError} />
       ) : entries.length === 0 ? (
-        <EmptyState filtered={Boolean(q || date)} />
+        <EmptyState filtered={Boolean(q || date)} authed={authed} />
       ) : (
         <ul className="flex flex-col gap-3">
           {entries.map((entry) => (
@@ -110,15 +114,17 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </ul>
       )}
 
-      <Link
-        href="/new"
-        aria-label="New entry"
-        className="fixed right-6 bottom-6 z-10 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary-container text-on-primary-container elevation-2 transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-      >
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
-          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z" />
-        </svg>
-      </Link>
+      {authed ? (
+        <Link
+          href="/new"
+          aria-label="New entry"
+          className="fixed right-6 bottom-6 z-10 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary-container text-on-primary-container elevation-2 transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+        >
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z" />
+          </svg>
+        </Link>
+      ) : null}
     </div>
   );
 }
