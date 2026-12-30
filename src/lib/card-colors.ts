@@ -13,14 +13,14 @@ export const CARD_SOLID_COLORS = [
 ] as const;
 
 export const CARD_BACKGROUNDS = [
-  { key: "bg:abstract", label: "Abstract", image: "/theme_background/abstract.jpg" },
-  { key: "bg:camp", label: "Camp", image: "/theme_background/camp.jpg" },
-  { key: "bg:city", label: "City", image: "/theme_background/city.jpg" },
-  { key: "bg:day", label: "Day", image: "/theme_background/day.jpg" },
-  { key: "bg:japan", label: "Japan", image: "/theme_background/japan.jpg" },
-  { key: "bg:mountain", label: "Mountain", image: "/theme_background/mountain.jpg" },
-  { key: "bg:mountain_2", label: "Mountain 2", image: "/theme_background/mountain_2.jpg" },
-  { key: "bg:night_lamp", label: "Night Lamp", image: "/theme_background/night_lamp.jpg" },
+  { key: "bg:abstract", label: "Abstract", image: "/theme_background/abstract.webp" },
+  { key: "bg:camp", label: "Camp", image: "/theme_background/camp.webp" },
+  { key: "bg:city", label: "City", image: "/theme_background/city.webp" },
+  { key: "bg:day", label: "Day", image: "/theme_background/day.webp" },
+  { key: "bg:japan", label: "Japan", image: "/theme_background/japan.webp" },
+  { key: "bg:mountain", label: "Mountain", image: "/theme_background/mountain.webp" },
+  { key: "bg:mountain_2", label: "Mountain 2", image: "/theme_background/mountain_2.webp" },
+  { key: "bg:night_lamp", label: "Night Lamp", image: "/theme_background/night_lamp.webp" },
 ] as const;
 
 export const CARD_COLORS = [...CARD_SOLID_COLORS, ...CARD_BACKGROUNDS] as const;

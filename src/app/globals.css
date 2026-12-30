@@ -303,28 +303,28 @@ body {
 }
 
 .note-card[data-color="bg:abstract"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/abstract.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/abstract.webp");
 }
 .note-card[data-color="bg:camp"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/camp.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/camp.webp");
 }
 .note-card[data-color="bg:city"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/city.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/city.webp");
 }
 .note-card[data-color="bg:day"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/day.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/day.webp");
 }
 .note-card[data-color="bg:japan"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/japan.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/japan.webp");
 }
 .note-card[data-color="bg:mountain"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/mountain.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/mountain.webp");
 }
 .note-card[data-color="bg:mountain_2"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/mountain_2.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/mountain_2.webp");
 }
 .note-card[data-color="bg:night_lamp"] {
-  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/night_lamp.jpg");
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/night_lamp.webp");
 }
 
 /* Previous muted card palette (kept for backwards compatibility) */
