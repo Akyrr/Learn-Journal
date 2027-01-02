@@ -317,6 +317,9 @@ body {
 .note-card[data-color="bg:japan"] {
   background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/japan.webp");
 }
+.note-card[data-color="bg:keyboard"] {
+  background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/keyboard.webp");
+}
 .note-card[data-color="bg:mountain"] {
   background-image: linear-gradient(var(--note-bg-scrim), var(--note-bg-scrim)), url("/theme_background/mountain.webp");
 }

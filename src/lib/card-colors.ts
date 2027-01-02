@@ -18,6 +18,7 @@ export const CARD_BACKGROUNDS = [
   { key: "bg:city", label: "City", image: "/theme_background/city.webp" },
   { key: "bg:day", label: "Day", image: "/theme_background/day.webp" },
   { key: "bg:japan", label: "Japan", image: "/theme_background/japan.webp" },
+  { key: "bg:keyboard", label: "Keyboard", image: "/theme_background/keyboard.webp" },
   { key: "bg:mountain", label: "Mountain", image: "/theme_background/mountain.webp" },
   { key: "bg:mountain_2", label: "Mountain 2", image: "/theme_background/mountain_2.webp" },
   { key: "bg:night_lamp", label: "Night Lamp", image: "/theme_background/night_lamp.webp" },
