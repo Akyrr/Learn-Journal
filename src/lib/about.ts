@@ -15,5 +15,5 @@ export const ABOUT = {
   
   This website exist because I always wanted a personal place where I could pour all things I learned each day rather than telling my friends  what I've discovered, or post it up on story or notes on Instagram or something.
   
-  And also it helped me to explore more about web development, designing UI/UX, security, and more.`,
+  And also it helped me to explore more about web development, designing UI/UX, security, and helped me get better at typing.`,
 };
